@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Last 40 Million — Financial Exclusion in Nigeria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0e0e0e;
+      --surface:   #161616;
+      --surface2:  #1e1e1e;
+      --gold:      #C9A84C;
+      --gold-dim:  #8a6f2e;
+      --navy:      #1B2A4A;
+      --navy-light:#2a3f6e;
+      --red:       #C0392B;
+      --orange:    #E67E22;
+      --text:      #f0ece4;
+      --muted:     #888880;
+      --border:    #2a2a2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(14,14,14,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '40M';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(12rem, 22vw, 22rem);
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201,168,76,0.08);
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1.0;
+      max-width: 14ch;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-title span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .hero-stat-item { border-left: 2px solid var(--gold); padding-left: 1.2rem; }
+
+    .hero-stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .gold-rule {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+      margin: 1.5rem 0;
+      opacity: 0.4;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 65ch;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    /* ── STAT CARDS ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      padding: 2rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .stat-card:hover { background: var(--surface2); }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .stat-card:hover::before { transform: scaleX(1); }
+
+    .stat-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── CHART CONTAINERS ── */
+    .chart-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .chart-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chart-canvas-wrap { width: 100%; position: relative; }
+
+    /* ── TWO COL ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    /* ── FINDING CALLOUT ── */
+    .finding {
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+    }
+
+    .finding-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .finding p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .finding strong { color: var(--gold); font-weight: 500; }
+
+    /* ── BARRIER BARS ── */
+    .barrier-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .barrier-row { display: flex; align-items: center; gap: 1rem; }
+
+    .barrier-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      width: 220px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .barrier-track {
+      flex: 1;
+      height: 28px;
+      background: var(--surface2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .barrier-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dim) 100%);
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+      position: relative;
+    }
+
+    .barrier-fill.red {
+      background: linear-gradient(90deg, var(--red) 0%, #8b2218 100%);
+    }
+
+    .barrier-fill.orange {
+      background: linear-gradient(90deg, var(--orange) 0%, #a85a14 100%);
+    }
+
+    .barrier-pct {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text);
+      width: 46px;
+      flex-shrink: 0;
+    }
+
+    /* ── EFFECT SIZE BARS ── */
+    .effect-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .effect-row { display: flex; align-items: center; gap: 1rem; }
+
+    .effect-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      width: 180px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .effect-track {
+      flex: 1;
+      height: 32px;
+      background: var(--surface2);
+      position: relative;
+    }
+
+    .effect-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+      display: flex;
+      align-items: center;
+      padding-left: 0.8rem;
+    }
+
+    .effect-fill .ef-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.9);
+      white-space: nowrap;
+    }
+
+    .effect-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      width: 90px;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    /* ── OR FOREST ── */
+    .or-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .or-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .or-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      width: 200px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .or-bar-wrap {
+      flex: 1;
+      height: 20px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .or-ref-line {
+      position: absolute;
+      left: 8%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .or-dot {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      transform: translateX(-50%);
+      transition: left 1.2s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .or-dot.ns { background: rgba(201,168,76,0.3); }
+
+    .or-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      width: 55px;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+
+    /* ── POLICY SECTION ── */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .policy-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .policy-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── IMPLICATIONS ── */
+    .impl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .impl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      padding: 2rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .impl-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .impl-who {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .impl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .impl-body {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 1.5rem;
+    }
+
+    .footer-left { max-width: 40ch; }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .footer-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); border-color: var(--gold); }
+
+    .footer-data {
+      font-size: 0.72rem;
+      color: rgba(136,136,128,0.5);
+      margin-top: 0.5rem;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── TOOLTIP ── */
+    .tooltip {
+      position: absolute;
+      background: var(--surface2);
+      border: 1px solid var(--gold);
+      padding: 0.5rem 0.8rem;
+      font-size: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--text);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 50;
+      display: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .two-col { grid-template-columns: 1fr; }
+      .policy-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+      .barrier-label { width: 140px; font-size: 0.73rem; }
+      .effect-label { width: 130px; }
+      .or-label { width: 140px; }
+      .hero::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-brand">The Last 40 Million</span>
+    <ul class="nav-links">
+      <li><a href="#exclusion">Who</a></li>
+      <li><a href="#barriers">Why</a></li>
+      <li><a href="#statistics">Proof</a></li>
+      <li><a href="#regression">Odds</a></li>
+      <li><a href="#policy">Policy</a></li>
+      <li><a href="#implications">Strategy</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">EFInA A2F 2023 · Inferential Statistical Analysis · Nigeria</p>
+    <h1 class="hero-title">The Last <span>40 Million</span></h1>
+    <p class="hero-sub">Statistical drivers of financial exclusion in Nigeria. 26,930 adult respondents. Six analytical modules. One business question every Nigerian fintech is spending real money trying to answer.</p>
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <span class="hero-stat-number" data-count="33.6" data-suffix="%">0%</span>
+        <p class="hero-stat-label">Formally Excluded</p>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-number" data-count="26930" data-suffix="">0</span>
+        <p class="hero-stat-label">Adult Respondents</p>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-number" data-count="34" data-suffix="x">0x</span>
+        <p class="hero-stat-label">Education Exclusion Multiplier</p>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-number" data-count="0.8" data-suffix="%">0%</span>
+        <p class="hero-stat-label">Excluded Who Responded to Naira Redesign</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WHO IS EXCLUDED -->
+  <section id="exclusion">
+    <div class="gold-rule reveal"></div>
+    <p class="section-label reveal">Module 01</p>
+    <h2 class="section-title reveal">Who Is Excluded?</h2>
+    <p class="section-intro reveal">Of 26,930 Nigerian adults surveyed, 33.6% are formally excluded from financial services. The national headline masks a deeper rural reality.</p>
+
+    <div class="stat-grid reveal">
+      <div class="stat-card">
+        <span class="stat-big">33.6%</span>
+        <p class="stat-desc">Formally excluded<br><span style="color:rgba(136,136,128,0.6);font-size:0.72rem;">95% CI [33.1%, 34.2%]</span></p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-big">51.2%</span>
+        <p class="stat-desc">Formally included</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-big">46.5%</span>
+        <p class="stat-desc">Rural exclusion rate<br><span style="color:rgba(136,136,128,0.6);font-size:0.72rem;">vs 23.1% urban — exactly 2x</span></p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-big">50.3%</span>
+        <p class="stat-desc">Rural women excluded<br><span style="color:rgba(136,136,128,0.6);font-size:0.72rem;">1 in 2 rural women</span></p>
+      </div>
+    </div>
+
+    <div class="finding reveal">
+      <p class="finding-label">Metrics vs Signal</p>
+      <p>Zone-level exclusion rates are metrics. Rural and education composition driving them is the signal. <strong>North Central's 61.3%</strong> has nothing to do with Abuja — it reflects rural Benue, Kogi, and Kwara. <strong>South West's 51.5%</strong> is not Lagos — it is rural Ogun, Ondo, and Osun. A fintech reading only the zone metric targets the wrong geography.</p>
+    </div>
+
+    <div class="two-col reveal">
+      <div class="chart-wrap">
+        <p class="chart-title">Exclusion by Geopolitical Zone</p>
+        <div class="barrier-list" id="region-bars"></div>
+      </div>
+      <div class="chart-wrap">
+        <p class="chart-title">Exclusion by Education Level</p>
+        <div class="barrier-list" id="edu-bars"></div>
+      </div>
+    </div>
+
+    <div class="chart-wrap reveal">
+      <p class="chart-title">Exclusion by Monthly Income — the NGN 50,000 threshold</p>
+      <div class="barrier-list" id="income-bars"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BARRIERS -->
+  <section id="barriers">
+    <div class="gold-rule reveal"></div>
+    <p class="section-label reveal">Module 02</p>
+    <h2 class="section-title reveal">Why Are They Excluded?</h2>
+    <p class="section-intro reveal">11,980 excluded and informally-only respondents ranked 24 reasons for not using banks. The surface reading pointed to distance. The data said something different.</p>
+
+    <div class="finding reveal">
+      <p class="finding-label">The Core Finding</p>
+      <p>Exclusion in Nigeria is primarily <strong>a poverty and income problem, not a distance problem</strong>. "Banks too far away" differed by only 5.7 points between rural (22.7%) and urban (17.0%). "Not enough money" differed by 0.2 points. Agent network expansion alone will not reach excluded Nigerians if they have nothing to transact with.</p>
+    </div>
+
+    <div class="chart-wrap reveal">
+      <p class="chart-title">National Barrier Ranking — Top 13 Cited Reasons (n=11,980)</p>
+      <div class="barrier-list" id="barrier-bars"></div>
+    </div>
+
+    <div class="stat-grid reveal" style="grid-template-columns: repeat(3,1fr);">
+      <div class="stat-card">
+        <span class="stat-big" style="font-size:2rem;">1.3%</span>
+        <p class="stat-desc">Cited unawareness of banking services. <strong style="color:var(--text)">People know banks exist.</strong> Financial literacy campaigns address a problem that does not exist at scale.</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-big" style="font-size:2rem;">211</span>
+        <p class="stat-desc">Ready but Unreached — excluded, no stated barrier, open to mobile money. 65.9% female. 60.2% rural. One agent visit from onboarding.</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-big" style="font-size:2rem;">18.3%</span>
+        <p class="stat-desc">Urban excluded women cite unemployment — highest of any group. Urban female acquisition needs an income-generation product, not just an account.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: HYPOTHESIS TESTING -->
+  <section id="statistics">
+    <div class="gold-rule reveal"></div>
+    <p class="section-label reveal">Module 03</p>
+    <h2 class="section-title reveal">Statistical Proof</h2>
+    <p class="section-intro reveal">Chi-square tests on all key demographic variables. At 26,930 respondents, almost everything is statistically significant. Effect size (Cramer's V) is what determines practical importance.</p>
+
+    <div class="finding reveal">
+      <p class="finding-label">The Hierarchy</p>
+      <p>Education predicts exclusion more strongly than <strong>where you live</strong>, how much you <strong>earn</strong>, or your <strong>gender</strong>. That ranking is the hierarchy of exclusion drivers in Nigeria, statistically proven.</p>
+    </div>
+
+    <div class="chart-wrap reveal">
+      <p class="chart-title">Effect Size (Cramer's V) by Demographic Variable — all p &lt; 0.001</p>
+      <div class="effect-list" id="effect-bars"></div>
+      <div style="margin-top:1.5rem; display:flex; gap:2rem; flex-wrap:wrap;">
+        <span style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">■ <span style="color:var(--red)">Large ≥0.3</span></span>
+        <span style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">■ <span style="color:var(--orange)">Medium 0.2–0.3</span></span>
+        <span style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">■ <span style="color:var(--gold)">Small 0.1–0.2</span></span>
+        <span style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">■ <span style="color:var(--muted)">Negligible &lt;0.1</span></span>
+      </div>
+    </div>
+
+    <div class="two-col reveal">
+      <div class="stat-card" style="border:1px solid var(--border);">
+        <span class="stat-big">0.4159</span>
+        <p class="stat-desc">Education Cramer's V — Large effect. Dominates all other predictors by a wide margin.</p>
+      </div>
+      <div class="stat-card" style="border:1px solid var(--border);">
+        <span class="stat-big">0.0737</span>
+        <p class="stat-desc">Gender Cramer's V — Negligible effect nationally. The gender gap is real but small; it widens to 7.5 points in rural areas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LOGISTIC REGRESSION -->
+  <section id="regression">
+    <div class="gold-rule reveal"></div>
+    <p class="section-label reveal">Module 04</p>
+    <h2 class="section-title reveal">Independent Effects</h2>
+    <p class="section-intro reveal">Logistic regression controlling for education, region, sector, income, and gender simultaneously. 26,361 observations. McFadden R² = 0.2590. All education odds ratios p &lt; 0.001.</p>
+
+    <div class="chart-wrap reveal">
+      <p class="chart-title">Odds Ratios — likelihood of exclusion vs reference group (University, South East, Urban, Male, NGN 75–100k)</p>
+      <div class="or-list" id="or-list"></div>
+      <p style="font-size:0.72rem;color:var(--muted);margin-top:1.2rem;font-family:'DM Mono',monospace;">Faded markers = not statistically significant (p &gt; 0.05)</p>
+    </div>
+
+    <div class="finding reveal">
+      <p class="finding-label">Gender Confounding — Resolved</p>
+      <p>Raw exclusion rates show women at 35.6% vs men at 31.4%. Adjusted OR = <strong>0.940, not significant</strong>. After controlling for education, income, sector, and region — gender loses all independent statistical significance. Women's higher exclusion reflects structural disadvantage in education and income access. Address those and the gender gap closes on its own.</p>
+    </div>
+
+    <div class="finding reveal">
+      <p class="finding-label">The NGN 50,000 Threshold</p>
+      <p>All income brackets below <strong>NGN 50,000/month</strong> are significantly more excluded. Above that threshold, no bracket is statistically distinguishable from the reference. Exclusion risk flattens at NGN 50k/month. That is the financial inclusion income floor in Nigeria.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 5: POLICY -->
+  <section id="policy">
+    <div class="gold-rule reveal"></div>
+    <p class="section-label reveal">Module 05</p>
+    <h2 class="section-title reveal">The Naira Redesign</h2>
+    <p class="section-intro reveal">The 2023 cash crunch was the largest forced banking experiment in Nigerian history. CBN triggered a national crisis designed to push everyone toward digital finance. Here is what the data says actually happened.</p>
+
+    <div class="policy-grid reveal">
+      <div class="policy-card">
+        <span class="policy-num" style="color:var(--gold);">18.1%</span>
+        <p class="policy-desc">Started using bank accounts more — 98.6% were already formally included</p>
+      </div>
+      <div class="policy-card">
+        <span class="policy-num" style="color:var(--red);">0.8%</span>
+        <p class="policy-desc">Of the excluded population started banking more during the crisis</p>
+      </div>
+      <div class="policy-card">
+        <span class="policy-num" style="color:var(--orange);">4.4%</span>
+        <p class="policy-desc">Only stopped bank use — clean disengagement signal</p>
+      </div>
+      <div class="policy-card">
+        <span class="policy-num" style="color:var(--muted);">68.5%</span>
+        <p class="policy-desc">Completely unaffected in either direction</p>
+      </div>
+    </div>
+
+    <div class="finding reveal">
+      <p class="finding-label">Policy Conclusion</p>
+      <p>The Naira redesign <strong>reshuffled behaviour among the already-included</strong>. It did not convert a single meaningful segment of the excluded population. Only 2.2% of excluded adults were affected in any direction. The barrier is structural, not behavioural. A cash crunch cannot fix poverty.</p>
+    </div>
+
+    <div class="stat-grid reveal" style="grid-template-columns: repeat(3,1fr);">
+      <div class="stat-card">
+        <span class="stat-big" style="font-size:1.8rem;">169</span>
+        <p class="stat-desc">Permanently exited the banking system. 60.9% female, 66.3% urban. North East exit rate: <strong style="color:var(--text)">3.41%</strong> — likely conflict/displacement driven.</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-big" style="font-size:1.8rem;">1,826</span>
+        <p class="stat-desc">Stopped using mobile money. 77.7% still formally included. 10.8% now excluded.</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-big" style="font-size:1.8rem;">17.4%</span>
+        <p class="stat-desc">North West exclusion rate — lowest nationally. Explained by education profile, not mobile money. Secondary Complete: 49.8% vs 35.4% national.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: IMPLICATIONS -->
+  <section id="implications">
+    <div class="gold-rule reveal"></div>
+    <p class="section-label reveal">Strategic Implications</p>
+    <h2 class="section-title reveal">What the Data Means</h2>
+    <p class="section-intro reveal">Every finding points to the same conclusion: the next competitive edge in Nigerian fintech is understanding existing users and structurally blocked non-users, not acquiring more people who are already included.</p>
+
+    <div class="impl-grid reveal">
+      <div class="impl-card">
+        <p class="impl-who">Moniepoint</p>
+        <h3 class="impl-title">Agent Network Strategy</h3>
+        <p class="impl-body">Zone labels are administrative boundaries. Exclusion lives in the rural education composition inside them. Agent deployment should follow the signal: rural Benue and Kogi, not "North Central" as a label. Agents without a micro-savings product matched to irregular income will see low transaction volumes regardless of proximity.</p>
+      </div>
+      <div class="impl-card">
+        <p class="impl-who">OPay / PalmPay</p>
+        <h3 class="impl-title">Mass Market Acquisition</h3>
+        <p class="impl-body">The Ready but Unreached segment (n=211) represents the lowest-friction acquisition target available: excluded, no stated barrier, open to mobile money, 65.9% female, 60.2% rural. A single agent visit separates these people from becoming customers. Urban excluded women need an income-generation product, not just a wallet.</p>
+      </div>
+      <div class="impl-card">
+        <p class="impl-who">All Fintechs</p>
+        <h3 class="impl-title">The Education Lever</h3>
+        <p class="impl-body">A person with no formal education is 34x more likely to be excluded than a university graduate. The Secondary Complete cohort is the largest acquirable educated segment currently close to the inclusion line. Products calibrated to NGN 25–50k irregular income are the entry point, not NGN 70k minimum loan sizes.</p>
+      </div>
+      <div class="impl-card">
+        <p class="impl-who">CBN / Policy</p>
+        <h3 class="impl-title">The Awareness Non-Finding</h3>
+        <p class="impl-body">Less than 2% of No-Education adults cited unawareness as a barrier. People know banks exist. Financial literacy campaigns address a problem this data shows does not exist at scale. Policy resources belong in income support, documentation access, and products designed for irregular income earners.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      <p class="footer-name">Olowu Abraham Aduragbemi</p>
+      <p class="footer-role">Data Scientist & Analyst · Lagos, Nigeria</p>
+      <p class="footer-data">Data: EFInA Access to Financial Services in Nigeria 2023 (A2F 2023) · Analysis: Python, statsmodels, scipy · April 2026</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/eriioluwa" target="_blank">LinkedIn</a>
+      <a href="https://github.com/Ethminer001" target="_blank">GitHub</a>
+      <a href="https://ethminer001.github.io" target="_blank">Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    // ── DATA ──
+    const regionData = [
+      { label: 'North Central', pct: 61.3, color: 'red' },
+      { label: 'South West',    pct: 51.5, color: 'red' },
+      { label: 'South South',   pct: 29.0, color: 'orange' },
+      { label: 'North East',    pct: 27.5, color: 'orange' },
+      { label: 'North West',    pct: 17.4, color: '' },
+      { label: 'South East',    pct: 10.3, color: '' },
+    ];
+
+    const eduData = [
+      { label: 'No Education',       pct: 72.5, color: 'red' },
+      { label: 'Non-Formal/Quranic', pct: 68.5, color: 'red' },
+      { label: 'Primary Incomplete', pct: 49.5, color: 'orange' },
+      { label: 'Primary Complete',   pct: 35.7, color: 'orange' },
+      { label: 'Sec. Incomplete',    pct: 35.4, color: 'orange' },
+      { label: 'Sec. Complete',      pct: 19.9, color: '' },
+      { label: 'University Level',   pct: 3.3,  color: '' },
+      { label: 'Post-University',    pct: 1.5,  color: '' },
+    ];
+
+    const incomeData = [
+      { label: 'No Income',        pct: 53.9, color: 'red' },
+      { label: 'Under NGN 10k',    pct: 35.4, color: 'orange' },
+      { label: 'NGN 10–25k',       pct: 20.4, color: 'orange' },
+      { label: 'NGN 25–50k',       pct: 14.9, color: '' },
+      { label: 'NGN 50–75k',       pct: 11.7, color: '' },
+      { label: 'NGN 75–100k',      pct: 10.0, color: '' },
+      { label: 'NGN 100–150k',     pct: 8.1,  color: '' },
+      { label: 'NGN 150–200k',     pct: 8.2,  color: '' },
+    ];
+
+    const barrierData = [
+      { label: 'Not enough money',     pct: 26.3, color: 'red' },
+      { label: 'Income not regular',   pct: 22.5, color: 'red' },
+      { label: 'Banks too far away',   pct: 20.3, color: 'red' },
+      { label: 'No job',               pct: 16.2, color: 'orange' },
+      { label: 'Too expensive to reach',pct:11.7, color: 'orange' },
+      { label: 'Prefer cash',          pct: 9.6,  color: 'orange' },
+      { label: 'No reason',            pct: 9.2,  color: '' },
+      { label: 'Cannot read or write', pct: 8.1,  color: '' },
+      { label: 'Do not understand banks',pct:6.5, color: '' },
+      { label: 'Lack of trust',        pct: 5.8,  color: '' },
+      { label: 'No identity document', pct: 5.7,  color: '' },
+      { label: 'Expensive to have account',pct:5.6,color:'' },
+      { label: 'Too much documentation',pct:5.1,  color: '' },
+    ];
+
+    const effectData = [
+      { label: 'Education',     v: 0.4159, tag: 'Large',      color: '#C0392B', maxPct: 83 },
+      { label: 'Region',        v: 0.2871, tag: 'Medium',     color: '#E67E22', maxPct: 57 },
+      { label: 'Sector',        v: 0.2838, tag: 'Medium',     color: '#E67E22', maxPct: 57 },
+      { label: 'Income',        v: 0.2548, tag: 'Medium',     color: '#E67E22', maxPct: 51 },
+      { label: 'Gender (urban)',v: 0.1143, tag: 'Small',      color: '#C9A84C', maxPct: 23 },
+      { label: 'Gender (rural)',v: 0.0895, tag: 'Negligible', color: '#555',    maxPct: 18 },
+      { label: 'Gender (natl)', v: 0.0737, tag: 'Negligible', color: '#555',    maxPct: 15 },
+    ];
+
+    const orData = [
+      { label: 'No Education',        or: 34.15, ns: false },
+      { label: 'Non-Formal/Quranic',  or: 23.51, ns: false },
+      { label: 'Primary Incomplete',  or: 16.45, ns: false },
+      { label: 'Primary Complete',    or: 10.80, ns: false },
+      { label: 'Sec. Incomplete',     or: 10.35, ns: false },
+      { label: 'Sec. Complete',       or: 5.82,  ns: false },
+      { label: 'North Central',       or: 5.05,  ns: false },
+      { label: 'No Income',           or: 4.66,  ns: false },
+      { label: 'Income Uncertain',    or: 4.85,  ns: false },
+      { label: 'Under NGN 10k',       or: 3.46,  ns: false },
+      { label: 'South West',          or: 3.40,  ns: false },
+      { label: 'North East',          or: 3.00,  ns: false },
+      { label: 'NGN 10–25k',          or: 2.04,  ns: false },
+      { label: 'South South',         or: 2.30,  ns: false },
+      { label: 'Rural',               or: 1.44,  ns: false },
+      { label: 'North West',          or: 1.68,  ns: false },
+      { label: 'NGN 25–50k',          or: 1.51,  ns: false },
+      { label: 'Post-University',     or: 0.55,  ns: true  },
+      { label: 'Female',              or: 0.94,  ns: true  },
+      { label: 'NGN 50–75k',          or: 1.17,  ns: true  },
+    ];
+
+    // ── BUILD BARS ──
+    function buildBarList(containerId, data, maxVal) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      data.forEach(item => {
+        const pct = maxVal ? (item.pct / maxVal * 100) : item.pct;
+        const row = document.createElement('div');
+        row.className = 'barrier-row';
+        row.innerHTML = `
+          <span class="barrier-label">${item.label}</span>
+          <div class="barrier-track">
+            <div class="barrier-fill ${item.color}" data-width="${pct}" style="width:0%"></div>
+          </div>
+          <span class="barrier-pct">${item.pct}%</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function buildEffectBars(containerId, data) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const max = 0.5;
+      data.forEach(item => {
+        const pct = (item.v / max) * 100;
+        const row = document.createElement('div');
+        row.className = 'effect-row';
+        row.innerHTML = `
+          <span class="effect-label">${item.label}</span>
+          <div class="effect-track">
+            <div class="effect-fill" data-width="${pct}" style="width:0%;background:${item.color}">
+              <span class="ef-val">${item.v}</span>
+            </div>
+          </div>
+          <span class="effect-tag">${item.tag}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function buildORList(containerId, data) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const maxOR = 40;
+      const refPct = 8;
+      data.forEach(item => {
+        const posPct = refPct + (Math.log(item.or) / Math.log(maxOR)) * (92 - refPct);
+        const row = document.createElement('div');
+        row.className = 'or-row';
+        row.innerHTML = `
+          <span class="or-label">${item.label}</span>
+          <div class="or-bar-wrap">
+            <div class="or-ref-line"></div>
+            <div class="or-dot ${item.ns ? 'ns' : ''}" data-pos="${posPct}" style="left:${refPct}%"></div>
+          </div>
+          <span class="or-val" style="color:${item.ns ? 'var(--muted)' : 'var(--text)'}">${item.or}${item.ns ? ' ns' : '*'}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // ── INIT ──
+    buildBarList('region-bars',  regionData,  100);
+    buildBarList('edu-bars',     eduData,     100);
+    buildBarList('income-bars',  incomeData,  100);
+    buildBarList('barrier-bars', barrierData, 100);
+    buildEffectBars('effect-bars', effectData);
+    buildORList('or-list', orData);
+
+    // ── COUNTER ANIMATION ──
+    function animateCount(el) {
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const isFloat = target % 1 !== 0;
+      const duration = 1600;
+      const start = performance.now();
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const val = target * ease;
+        el.textContent = (isFloat ? val.toFixed(1) : Math.round(val).toLocaleString()) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // ── SCROLL OBSERVER ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Animate bars
+          entry.target.querySelectorAll('.barrier-fill[data-width]').forEach(bar => {
+            setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 100);
+          });
+          entry.target.querySelectorAll('.effect-fill[data-width]').forEach(bar => {
+            setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 100);
+          });
+          entry.target.querySelectorAll('.or-dot[data-pos]').forEach(dot => {
+            setTimeout(() => { dot.style.left = dot.dataset.pos + '%'; }, 200);
+          });
+
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Counter for hero stats — trigger on load
+    setTimeout(() => {
+      document.querySelectorAll('.hero-stat-number[data-count]').forEach(animateCount);
+    }, 900);
+  </script>
+</body>
+</html>

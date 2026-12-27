@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v2>
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Last 40 Million — Financial Exclusion in Nigeria</title>
+  <title>The Last 40 Million: financial exclusion in Nigeria</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -18,7 +18,8 @@
       --red:       #C0392B;
       --orange:    #E67E22;
       --text:      #f0ece4;
-      --muted:     #888880;
+      --muted:     #a3a39a;
+      --second:    #338ced;
       --border:    #2a2a2a;
     }
 
@@ -632,477 +633,186 @@
       .or-label { width: 140px; }
       .hero::after { display: none; }
     }
-  </style>
+  
+    /* corrected edition, December 2026 */
+    body { font-weight: 400; }
+    .hero-stat-label, .chart-title, .section-label, .finding-label { letter-spacing: 0.06em; }
+    .barrier-track { height: 20px; background: transparent; overflow: visible; }
+    .barrier-fill { background: var(--gold); border-radius: 0 4px 4px 0; }
+    .barrier-fill.second { background: var(--second); }
+    .whisker { position: absolute; top: 50%; height: 1px; background: var(--text); opacity: .75; }
+    .barrier-row, .or-row { cursor: default; }
+    .barrier-pct { width: 52px; }
+    .pair { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+    .pair .line { display: flex; align-items: center; gap: .8rem; }
+    .pair .barrier-track { height: 14px; }
+    .legend { display: flex; gap: 1.5rem; font-size: .8rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .legend i { display: inline-block; width: 12px; height: 12px; margin-right: .5rem; border-radius: 2px; background: var(--gold); }
+    .legend i.second { background: var(--second); }
+    .or-ci { position: absolute; height: 2px; background: var(--gold); top: 50%; transform: translateY(-50%); }
+    .or-dot { box-shadow: 0 0 0 2px var(--surface); }
+    .or-dot.ns { background: var(--surface); border: 2px solid var(--gold); }
+    .or-val { width: 44px; }
+    .or-ref-line { width: 0; background: none; border-left: 1.5px dashed var(--muted); }
+    .or-axis { position: relative; height: 1.4rem; flex: 1; font-size: .72rem; color: var(--muted); }
+    .or-axis span { position: absolute; transform: translateX(-50%); }
+    .note { font-size: .82rem; color: var(--muted); margin-top: 1.2rem; }
+    .stat-desc small { display: block; color: var(--muted); font-size: .74rem; }
+    .tip { position: fixed; z-index: 200; background: var(--surface2); border: 1px solid var(--gold); padding: .45rem .7rem; font-size: .8rem; pointer-events: none; display: none; max-width: 300px; }
+    .fix-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .fix-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: .8rem; }
+    .fix-table th, .fix-table td { padding: .55rem .6rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    .fix-table td:nth-child(3) { color: var(--gold); font-weight: 500; }
+    .plain { max-width: 68ch; padding-left: 1.2rem; color: var(--muted); }
+    .plain li { margin-bottom: .6rem; }
+    .report-link { color: var(--gold); }
+    .hero-title { max-width: 16ch; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 768px) {
+      .chart-wrap { padding: 1.4rem 1rem; }
+      .barrier-label, .or-label { width: 112px; }
+      .barrier-row, .or-row { gap: .6rem; }
+      .stat-grid[style] { grid-template-columns: 1fr !important; }
+      .fix-table th, .fix-table td { padding: .5rem .3rem; font-size: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+    }
+</style>
 </head>
 <body>
-
-  <!-- NAV -->
   <nav>
     <span class="nav-brand">The Last 40 Million</span>
     <ul class="nav-links">
-      <li><a href="#exclusion">Who</a></li>
-      <li><a href="#barriers">Why</a></li>
-      <li><a href="#statistics">Proof</a></li>
-      <li><a href="#regression">Odds</a></li>
-      <li><a href="#policy">Policy</a></li>
-      <li><a href="#implications">Strategy</a></li>
+      <li><a href="#exclusion">Who</a></li><li><a href="#barriers">Why</a></li><li><a href="#regression">Odds</a></li>
+      <li><a href="#policy">Naira redesign</a></li><li><a href="#correction">Correction</a></li>
     </ul>
   </nav>
-
-  <!-- HERO -->
   <div class="hero">
-    <p class="hero-eyebrow">EFInA A2F 2023 · Inferential Statistical Analysis · Nigeria</p>
+    <p class="hero-eyebrow">EFInA survey 2023, Nigeria. Corrected December 2026</p>
     <h1 class="hero-title">The Last <span>40 Million</span></h1>
-    <p class="hero-sub">Statistical drivers of financial exclusion in Nigeria. 26,930 adult respondents. Six analytical modules. One business question every Nigerian fintech is spending real money trying to answer.</p>
+    <p class="hero-sub">Who is left out of financial services in Nigeria, and why. About 38 million adults have no formal financial service. Of these, 28.5 million use nothing at all, not even an informal savings group. This page is mainly about them.</p>
     <div class="hero-stats">
-      <div class="hero-stat-item">
-        <span class="hero-stat-number" data-count="33.6" data-suffix="%">0%</span>
-        <p class="hero-stat-label">Formally Excluded</p>
-      </div>
-      <div class="hero-stat-item">
-        <span class="hero-stat-number" data-count="26930" data-suffix="">0</span>
-        <p class="hero-stat-label">Adult Respondents</p>
-      </div>
-      <div class="hero-stat-item">
-        <span class="hero-stat-number" data-count="34" data-suffix="x">0x</span>
-        <p class="hero-stat-label">Education Exclusion Multiplier</p>
-      </div>
-      <div class="hero-stat-item">
-        <span class="hero-stat-number" data-count="0.8" data-suffix="%">0%</span>
-        <p class="hero-stat-label">Excluded Who Responded to Naira Redesign</p>
-      </div>
+      <div class="hero-stat-item"><span class="hero-stat-number">25.6%</span><p class="hero-stat-label">of adults are excluded</p></div>
+      <div class="hero-stat-item"><span class="hero-stat-number">60.6%</span><p class="hero-stat-label">of adults with no education are excluded</p></div>
+      <div class="hero-stat-item"><span class="hero-stat-number">1.6%</span><p class="hero-stat-label">of adults at university level are excluded</p></div>
+      <div class="hero-stat-item"><span class="hero-stat-number">26,930</span><p class="hero-stat-label">adults in the survey</p></div>
     </div>
   </div>
 
-  <!-- SECTION 1: WHO IS EXCLUDED -->
   <section id="exclusion">
     <div class="gold-rule reveal"></div>
-    <p class="section-label reveal">Module 01</p>
-    <h2 class="section-title reveal">Who Is Excluded?</h2>
-    <p class="section-intro reveal">Of 26,930 Nigerian adults surveyed, 33.6% are formally excluded from financial services. The national headline masks a deeper rural reality.</p>
-
+    <p class="section-label reveal">Who</p>
+    <h2 class="section-title reveal">Who is excluded</h2>
+    <p class="section-intro reveal">Excluded means using no bank, no other formal service such as a microfinance bank or mobile money, and no informal service. All figures are weighted to represent Nigerian adults. Thin lines on the bars show the 95% interval.</p>
     <div class="stat-grid reveal">
-      <div class="stat-card">
-        <span class="stat-big">33.6%</span>
-        <p class="stat-desc">Formally excluded<br><span style="color:rgba(136,136,128,0.6);font-size:0.72rem;">95% CI [33.1%, 34.2%]</span></p>
-      </div>
-      <div class="stat-card">
-        <span class="stat-big">51.2%</span>
-        <p class="stat-desc">Formally included</p>
-      </div>
-      <div class="stat-card">
-        <span class="stat-big">46.5%</span>
-        <p class="stat-desc">Rural exclusion rate<br><span style="color:rgba(136,136,128,0.6);font-size:0.72rem;">vs 23.1% urban — exactly 2x</span></p>
-      </div>
-      <div class="stat-card">
-        <span class="stat-big">50.3%</span>
-        <p class="stat-desc">Rural women excluded<br><span style="color:rgba(136,136,128,0.6);font-size:0.72rem;">1 in 2 rural women</span></p>
-      </div>
+      <div class="stat-card"><span class="stat-big">37.9%</span><p class="stat-desc">of rural adults are excluded<small>95% interval 35.4% to 40.6%</small></p></div>
+      <div class="stat-card"><span class="stat-big">16.4%</span><p class="stat-desc">of urban adults are excluded<small>95% interval 14.7% to 18.4%</small></p></div>
+      <div class="stat-card"><span class="stat-big">44.9%</span><p class="stat-desc">of rural women, against 31.3% of rural men<small>95% interval 41.6% to 48.3%</small></p></div>
+      <div class="stat-card"><span class="stat-big">13.1m</span><p class="stat-desc">excluded adults live in the North West, almost half of the total</p></div>
     </div>
-
-    <div class="finding reveal">
-      <p class="finding-label">Metrics vs Signal</p>
-      <p>Zone-level exclusion rates are metrics. Rural and education composition driving them is the signal. <strong>North Central's 61.3%</strong> has nothing to do with Abuja — it reflects rural Benue, Kogi, and Kwara. <strong>South West's 51.5%</strong> is not Lagos — it is rural Ogun, Ondo, and Osun. A fintech reading only the zone metric targets the wrong geography.</p>
-    </div>
-
-    <div class="two-col reveal">
-      <div class="chart-wrap">
-        <p class="chart-title">Exclusion by Geopolitical Zone</p>
-        <div class="barrier-list" id="region-bars"></div>
-      </div>
-      <div class="chart-wrap">
-        <p class="chart-title">Exclusion by Education Level</p>
-        <div class="barrier-list" id="edu-bars"></div>
-      </div>
-    </div>
-
-    <div class="chart-wrap reveal">
-      <p class="chart-title">Exclusion by Monthly Income — the NGN 50,000 threshold</p>
-      <div class="barrier-list" id="income-bars"></div>
-    </div>
+    <div class="two-col reveal"><div class="chart-wrap"><p class="chart-title">Excluded adults by zone</p><div class="barrier-list" id="region-bars"></div></div><div class="chart-wrap"><p class="chart-title">Excluded adults by education</p><div class="barrier-list" id="edu-bars"></div></div></div>
+    <div class="reveal"><div class="chart-wrap"><p class="chart-title">Excluded adults by monthly personal income</p><div class="barrier-list" id="income-bars"></div><p class="note">Exclusion falls as income rises. There is no single cut-off.</p></div></div>
   </section>
 
-  <!-- SECTION 2: BARRIERS -->
   <section id="barriers">
     <div class="gold-rule reveal"></div>
-    <p class="section-label reveal">Module 02</p>
-    <h2 class="section-title reveal">Why Are They Excluded?</h2>
-    <p class="section-intro reveal">11,980 excluded and informally-only respondents ranked 24 reasons for not using banks. The surface reading pointed to distance. The data said something different.</p>
-
-    <div class="finding reveal">
-      <p class="finding-label">The Core Finding</p>
-      <p>Exclusion in Nigeria is primarily <strong>a poverty and income problem, not a distance problem</strong>. "Banks too far away" differed by only 5.7 points between rural (22.7%) and urban (17.0%). "Not enough money" differed by 0.2 points. Agent network expansion alone will not reach excluded Nigerians if they have nothing to transact with.</p>
-    </div>
-
-    <div class="chart-wrap reveal">
-      <p class="chart-title">National Barrier Ranking — Top 13 Cited Reasons (n=11,980)</p>
-      <div class="barrier-list" id="barrier-bars"></div>
-    </div>
-
-    <div class="stat-grid reveal" style="grid-template-columns: repeat(3,1fr);">
-      <div class="stat-card">
-        <span class="stat-big" style="font-size:2rem;">1.3%</span>
-        <p class="stat-desc">Cited unawareness of banking services. <strong style="color:var(--text)">People know banks exist.</strong> Financial literacy campaigns address a problem that does not exist at scale.</p>
-      </div>
-      <div class="stat-card">
-        <span class="stat-big" style="font-size:2rem;">211</span>
-        <p class="stat-desc">Ready but Unreached — excluded, no stated barrier, open to mobile money. 65.9% female. 60.2% rural. One agent visit from onboarding.</p>
-      </div>
-      <div class="stat-card">
-        <span class="stat-big" style="font-size:2rem;">18.3%</span>
-        <p class="stat-desc">Urban excluded women cite unemployment — highest of any group. Urban female acquisition needs an income-generation product, not just an account.</p>
-      </div>
-    </div>
+    <p class="section-label reveal">Why</p>
+    <h2 class="section-title reveal">Why they do not use banks</h2>
+    <p class="section-intro reveal">6,769 excluded adults gave their main reasons. They could name more than one.</p>
+    <div class="finding reveal"><p class="finding-label">Main finding</p><p><strong>55.8%</strong> of excluded adults name a lack of money, irregular income or no job. <strong>13.4%</strong> say banks are too far away. Distance matters more in rural areas (17.0% against 7.8%), while lack of money is close in both (26.5% and 23.6%).</p></div>
+    <div class="reveal"><div class="chart-wrap"><p class="chart-title">Reasons for not using a bank, all excluded adults</p><div class="barrier-list" id="barrier-bars"></div></div></div>
+    <div class="chart-wrap reveal"><p class="chart-title">Rural and urban reasons</p><div class="legend"><span><i></i>Rural</span><span><i class="second"></i>Urban</span></div><div class="barrier-list" id="ru-bars"></div><p class="note">Rural and urban rates clearly differ for no job, distance, reading and writing, and the cost of reaching a bank. The other gaps are within the margin of error.</p></div>
   </section>
 
-  <!-- SECTION 3: HYPOTHESIS TESTING -->
-  <section id="statistics">
-    <div class="gold-rule reveal"></div>
-    <p class="section-label reveal">Module 03</p>
-    <h2 class="section-title reveal">Statistical Proof</h2>
-    <p class="section-intro reveal">Chi-square tests on all key demographic variables. At 26,930 respondents, almost everything is statistically significant. Effect size (Cramer's V) is what determines practical importance.</p>
-
-    <div class="finding reveal">
-      <p class="finding-label">The Hierarchy</p>
-      <p>Education predicts exclusion more strongly than <strong>where you live</strong>, how much you <strong>earn</strong>, or your <strong>gender</strong>. That ranking is the hierarchy of exclusion drivers in Nigeria, statistically proven.</p>
-    </div>
-
-    <div class="chart-wrap reveal">
-      <p class="chart-title">Effect Size (Cramer's V) by Demographic Variable — all p &lt; 0.001</p>
-      <div class="effect-list" id="effect-bars"></div>
-      <div style="margin-top:1.5rem; display:flex; gap:2rem; flex-wrap:wrap;">
-        <span style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">■ <span style="color:var(--red)">Large ≥0.3</span></span>
-        <span style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">■ <span style="color:var(--orange)">Medium 0.2–0.3</span></span>
-        <span style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">■ <span style="color:var(--gold)">Small 0.1–0.2</span></span>
-        <span style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">■ <span style="color:var(--muted)">Negligible &lt;0.1</span></span>
-      </div>
-    </div>
-
-    <div class="two-col reveal">
-      <div class="stat-card" style="border:1px solid var(--border);">
-        <span class="stat-big">0.4159</span>
-        <p class="stat-desc">Education Cramer's V — Large effect. Dominates all other predictors by a wide margin.</p>
-      </div>
-      <div class="stat-card" style="border:1px solid var(--border);">
-        <span class="stat-big">0.0737</span>
-        <p class="stat-desc">Gender Cramer's V — Negligible effect nationally. The gender gap is real but small; it widens to 7.5 points in rural areas.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: LOGISTIC REGRESSION -->
   <section id="regression">
     <div class="gold-rule reveal"></div>
-    <p class="section-label reveal">Module 04</p>
-    <h2 class="section-title reveal">Independent Effects</h2>
-    <p class="section-intro reveal">Logistic regression controlling for education, region, sector, income, and gender simultaneously. 26,361 observations. McFadden R² = 0.2590. All education odds ratios p &lt; 0.001.</p>
-
-    <div class="chart-wrap reveal">
-      <p class="chart-title">Odds Ratios — likelihood of exclusion vs reference group (University, South East, Urban, Male, NGN 75–100k)</p>
-      <div class="or-list" id="or-list"></div>
-      <p style="font-size:0.72rem;color:var(--muted);margin-top:1.2rem;font-family:'DM Mono',monospace;">Faded markers = not statistically significant (p &gt; 0.05)</p>
-    </div>
-
-    <div class="finding reveal">
-      <p class="finding-label">Gender Confounding — Resolved</p>
-      <p>Raw exclusion rates show women at 35.6% vs men at 31.4%. Adjusted OR = <strong>0.940, not significant</strong>. After controlling for education, income, sector, and region — gender loses all independent statistical significance. Women's higher exclusion reflects structural disadvantage in education and income access. Address those and the gender gap closes on its own.</p>
-    </div>
-
-    <div class="finding reveal">
-      <p class="finding-label">The NGN 50,000 Threshold</p>
-      <p>All income brackets below <strong>NGN 50,000/month</strong> are significantly more excluded. Above that threshold, no bracket is statistically distinguishable from the reference. Exclusion risk flattens at NGN 50k/month. That is the financial inclusion income floor in Nigeria.</p>
-    </div>
+    <p class="section-label reveal">Odds</p>
+    <h2 class="section-title reveal">All characteristics together</h2>
+    <p class="section-intro reveal">A logistic regression compares adults who differ in one characteristic but are alike in the others. It covers 26,361 adults. An odds ratio of 35 does not mean 35 times as likely, because it compares odds and not percentages.</p>
+    <div class="chart-wrap reveal"><p class="chart-title">Odds of being excluded, with 95% intervals (log scale)</p><div class="or-list" id="or-list"></div><p class="note">Compared with university level, the South West, N95,001 to 115,000 a month, urban areas and men. A hollow marker means no clear difference.</p></div>
+    <div class="finding reveal"><p class="finding-label">Education</p><p>Adults with no education have about <strong>35 times the odds</strong> of exclusion of adults at university level (odds ratio 34.6, 95% interval 21.4 to 55.7). Education also has the strongest link of the five characteristics when each is taken alone.</p></div>
+    <div class="finding reveal"><p class="finding-label">Gender</p><p>Women are excluded more often: 30.1% against 20.9% of men. With education, income, area and zone held equal, the odds ratio is 1.19 with the survey weight and between 1.03 and 1.15 when the weights are handled in other ways. <strong>A small gap may remain, but the data does not settle it.</strong></p></div>
   </section>
 
-  <!-- SECTION 5: POLICY -->
   <section id="policy">
     <div class="gold-rule reveal"></div>
-    <p class="section-label reveal">Module 05</p>
-    <h2 class="section-title reveal">The Naira Redesign</h2>
-    <p class="section-intro reveal">The 2023 cash crunch was the largest forced banking experiment in Nigerian history. CBN triggered a national crisis designed to push everyone toward digital finance. Here is what the data says actually happened.</p>
-
-    <div class="policy-grid reveal">
-      <div class="policy-card">
-        <span class="policy-num" style="color:var(--gold);">18.1%</span>
-        <p class="policy-desc">Started using bank accounts more — 98.6% were already formally included</p>
-      </div>
-      <div class="policy-card">
-        <span class="policy-num" style="color:var(--red);">0.8%</span>
-        <p class="policy-desc">Of the excluded population started banking more during the crisis</p>
-      </div>
-      <div class="policy-card">
-        <span class="policy-num" style="color:var(--orange);">4.4%</span>
-        <p class="policy-desc">Only stopped bank use — clean disengagement signal</p>
-      </div>
-      <div class="policy-card">
-        <span class="policy-num" style="color:var(--muted);">68.5%</span>
-        <p class="policy-desc">Completely unaffected in either direction</p>
-      </div>
+    <p class="section-label reveal">Naira redesign</p>
+    <h2 class="section-title reveal">The 2023 naira redesign</h2>
+    <p class="section-intro reveal">The survey asked whether the redesign led people to start using a bank account or use it more, and whether they stopped or used it less.</p>
+    <div class="stat-grid reveal" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card"><span class="stat-big">28.0%</span><p class="stat-desc">of all adults started using a bank account or used it more<small>99.7% of them are formally included now</small></p></div>
+      <div class="stat-card"><span class="stat-big">51.1%</span><p class="stat-desc">of banked adults did so<small>95% interval 49.1% to 53.0%</small></p></div>
+      <div class="stat-card"><span class="stat-big">0.3%</span><p class="stat-desc">of adults who are excluded now did so<small>95% interval 0.1% to 0.5%</small></p></div>
     </div>
-
-    <div class="finding reveal">
-      <p class="finding-label">Policy Conclusion</p>
-      <p>The Naira redesign <strong>reshuffled behaviour among the already-included</strong>. It did not convert a single meaningful segment of the excluded population. Only 2.2% of excluded adults were affected in any direction. The barrier is structural, not behavioural. A cash crunch cannot fix poverty.</p>
-    </div>
-
-    <div class="stat-grid reveal" style="grid-template-columns: repeat(3,1fr);">
-      <div class="stat-card">
-        <span class="stat-big" style="font-size:1.8rem;">169</span>
-        <p class="stat-desc">Permanently exited the banking system. 60.9% female, 66.3% urban. North East exit rate: <strong style="color:var(--text)">3.41%</strong> — likely conflict/displacement driven.</p>
-      </div>
-      <div class="stat-card">
-        <span class="stat-big" style="font-size:1.8rem;">1,826</span>
-        <p class="stat-desc">Stopped using mobile money. 77.7% still formally included. 10.8% now excluded.</p>
-      </div>
-      <div class="stat-card">
-        <span class="stat-big" style="font-size:1.8rem;">17.4%</span>
-        <p class="stat-desc">North West exclusion rate — lowest nationally. Explained by education profile, not mobile money. Secondary Complete: 49.8% vs 35.4% national.</p>
-      </div>
-    </div>
+    <p class="section-intro reveal">Someone who is excluded now has no bank account by definition, so the last figure is partly built in. The survey cannot show what would have happened without the policy.</p>
   </section>
 
-  <!-- SECTION 6: IMPLICATIONS -->
-  <section id="implications">
+  <section id="correction">
     <div class="gold-rule reveal"></div>
-    <p class="section-label reveal">Strategic Implications</p>
-    <h2 class="section-title reveal">What the Data Means</h2>
-    <p class="section-intro reveal">Every finding points to the same conclusion: the next competitive edge in Nigerian fintech is understanding existing users and structurally blocked non-users, not acquiring more people who are already included.</p>
-
-    <div class="impl-grid reveal">
-      <div class="impl-card">
-        <p class="impl-who">Moniepoint</p>
-        <h3 class="impl-title">Agent Network Strategy</h3>
-        <p class="impl-body">Zone labels are administrative boundaries. Exclusion lives in the rural education composition inside them. Agent deployment should follow the signal: rural Benue and Kogi, not "North Central" as a label. Agents without a micro-savings product matched to irregular income will see low transaction volumes regardless of proximity.</p>
-      </div>
-      <div class="impl-card">
-        <p class="impl-who">OPay / PalmPay</p>
-        <h3 class="impl-title">Mass Market Acquisition</h3>
-        <p class="impl-body">The Ready but Unreached segment (n=211) represents the lowest-friction acquisition target available: excluded, no stated barrier, open to mobile money, 65.9% female, 60.2% rural. A single agent visit separates these people from becoming customers. Urban excluded women need an income-generation product, not just a wallet.</p>
-      </div>
-      <div class="impl-card">
-        <p class="impl-who">All Fintechs</p>
-        <h3 class="impl-title">The Education Lever</h3>
-        <p class="impl-body">A person with no formal education is 34x more likely to be excluded than a university graduate. The Secondary Complete cohort is the largest acquirable educated segment currently close to the inclusion line. Products calibrated to NGN 25–50k irregular income are the entry point, not NGN 70k minimum loan sizes.</p>
-      </div>
-      <div class="impl-card">
-        <p class="impl-who">CBN / Policy</p>
-        <h3 class="impl-title">The Awareness Non-Finding</h3>
-        <p class="impl-body">Less than 2% of No-Education adults cited unawareness as a barrier. People know banks exist. Financial literacy campaigns address a problem this data shows does not exist at scale. Policy resources belong in income support, documentation access, and products designed for irregular income earners.</p>
-      </div>
-    </div>
+    <p class="section-label reveal">Correction</p>
+    <h2 class="section-title reveal">What changed in December 2026</h2>
+    <p class="section-intro reveal">I re-ran the whole project and found four mistakes in the first version (April 2026). Please use the figures on this page and not the earlier ones.</p>
+    <ul class="plain reveal">
+      <li>The names of all six zones were wrong. "North Central" was really the North West, for example. The labels now come from the survey file.</li>
+      <li>The income bands were wrong for the same reason. The N50,000 "threshold" came from that mistake and is gone.</li>
+      <li>1,590 adults were counted as excluded although they use formal services other than a bank.</li>
+      <li>The survey weights were loaded but not used.</li>
+    </ul>
+    <div class="chart-wrap reveal" style="margin-top:2rem"><p class="chart-title">Adults excluded</p>
+      <table class="fix-table"><thead><tr><th>Group</th><th>First version</th><th>Corrected</th><th>EFInA's report</th></tr></thead><tbody>
+      <tr><td>All adults</td><td>33.6%</td><td>25.6%</td><td>26%</td></tr><tr><td>Rural</td><td>46.5%</td><td>37.9%</td><td>37%</td></tr><tr><td>Urban</td><td>23.1%</td><td>16.4%</td><td>17%</td></tr><tr><td>Women</td><td>35.6%</td><td>30.1%</td><td>30%</td></tr><tr><td>Men</td><td>31.4%</td><td>20.9%</td><td>21%</td></tr><tr><td>North West</td><td>17.4%</td><td>46.5%</td><td>47%</td></tr><tr><td>North East</td><td>27.5%</td><td>42.2%</td><td>38%</td></tr>
+      </tbody></table></div>
+    <p class="section-label reveal" style="margin-top:3rem">Limits</p>
+    <ul class="plain reveal">
+      <li>One survey at one point in time shows which groups are excluded more often. It does not show the cause.</li>
+      <li>A few respondents carry very large weights, so the North Central figure is the least certain (17.9% to 29.6%).</li>
+      <li>My North East figure is about 4 points above EFInA's. I have not found the reason.</li>
+    </ul>
+    <p class="section-intro reveal" style="margin-top:1.5rem">The <a class="report-link" href="The_Last_40_Million_Olowu_Aduragbemi.pdf">report (PDF)</a> and the <a class="report-link" href="https://github.com/Ethminer001/the-last-40-million">code</a> give the full method and limits.</p>
   </section>
-
-  <!-- FOOTER -->
   <footer>
-    <div class="footer-left">
-      <p class="footer-name">Olowu Abraham Aduragbemi</p>
-      <p class="footer-role">Data Scientist & Analyst · Lagos, Nigeria</p>
-      <p class="footer-data">Data: EFInA Access to Financial Services in Nigeria 2023 (A2F 2023) · Analysis: Python, statsmodels, scipy · April 2026</p>
-    </div>
-    <div class="footer-links">
-      <a href="https://linkedin.com/in/eriioluwa" target="_blank">LinkedIn</a>
-      <a href="https://github.com/Ethminer001" target="_blank">GitHub</a>
-      <a href="https://ethminer001.github.io" target="_blank">Portfolio</a>
-    </div>
+    <div class="footer-left"><p class="footer-name">Olowu Abraham Aduragbemi</p><p class="footer-role">Data analyst, Lagos, Nigeria</p>
+      <p class="footer-data" style="color:var(--muted)">Data: EFInA Access to Financial Services in Nigeria 2023, used under a research licence. Analysis in Python.</p></div>
+    <div class="footer-links"><a href="https://linkedin.com/in/eriioluwa" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Ethminer001" target="_blank" rel="noopener">GitHub</a><a href="https://ethminer001.github.io" target="_blank" rel="noopener">Portfolio</a></div>
   </footer>
-
+  <div class="tip" id="tip"></div>
   <script>
-    // ── DATA ──
-    const regionData = [
-      { label: 'North Central', pct: 61.3, color: 'red' },
-      { label: 'South West',    pct: 51.5, color: 'red' },
-      { label: 'South South',   pct: 29.0, color: 'orange' },
-      { label: 'North East',    pct: 27.5, color: 'orange' },
-      { label: 'North West',    pct: 17.4, color: '' },
-      { label: 'South East',    pct: 10.3, color: '' },
-    ];
+  // Figures from results/ in the repository
+  const DATA = {"zone": [["North West", 46.5, 42.7, 50.3, 5050], ["North East", 42.2, 38.3, 46.1, 4385], ["North Central", 23.2, 17.9, 29.6, 5113], ["South East", 22.1, 19.3, 25.2, 3693], ["South South", 10.1, 8.2, 12.4, 4328], ["South West", 3.8, 3.0, 4.9, 4361]], "edu": [["No education", 60.6, 56.9, 64.3, 3675], ["Non-formal/Quranic", 56.1, 51.6, 60.4, 2477], ["Primary incomplete", 43.0, 38.5, 47.6, 1094], ["Primary complete", 26.1, 23.6, 28.8, 3561], ["Secondary incomplete", 24.5, 21.6, 27.7, 2444], ["Secondary complete", 14.3, 12.6, 16.1, 9543], ["University level", 1.6, 1.0, 2.4, 3589], ["Post-university", 1.0, 0.4, 3.0, 547]], "income": [["No income", 56.9, 51.7, 62.0, 1769], ["Below N15,000", 44.3, 41.3, 47.4, 4987], ["N15,001-35,000", 26.9, 24.5, 29.3, 7884], ["N35,001-55,000", 15.2, 12.9, 17.8, 4630], ["N55,001-75,000", 11.9, 9.1, 15.3, 1823], ["N75,001-95,000", 9.0, 5.6, 14.1, 797], ["N95,001-115,000", 5.7, 3.5, 8.9, 788], ["N115,001-135,000", 4.9, 2.1, 11.1, 211], ["N135,001-155,000", 4.9, 2.2, 10.7, 317], ["Above N155,000", 2.9, 1.7, 4.8, 569]], "barriers": [["Not enough money", 25.4, 23.4, 27.4, 6769], ["Income not regular", 23.2, 21.4, 25.0, 6769], ["No job", 21.0, 18.6, 23.5, 6769], ["Banks too far away", 13.4, 11.6, 15.5, 6769], ["No reason", 10.6, 9.3, 12.1, 6769], ["Prefer cash", 10.3, 9.0, 11.7, 6769], ["Cannot read or write", 8.4, 7.3, 9.8, 6769], ["Costs too much to reach a bank", 8.0, 6.8, 9.4, 6769], ["Do not understand banks", 6.2, 5.0, 7.7, 6769], ["Lack of trust", 5.2, 4.2, 6.3, 6769], ["Expensive to have an account", 4.1, 3.3, 5.0, 6769], ["No identity document", 3.6, 3.0, 4.4, 6769]], "ru": [["Not enough money", 26.5, 23.6, 2.9, -1.0, 6.8], ["Income not regular", 23.6, 22.4, 1.2, -2.5, 5.0], ["No job", 17.7, 26.2, -8.5, -14.0, -3.1], ["Banks too far away", 17.0, 7.8, 9.2, 5.8, 12.5], ["No reason", 9.8, 11.8, -2.0, -4.9, 0.9], ["Prefer cash", 10.6, 9.9, 0.6, -2.0, 3.3], ["Cannot read or write", 9.7, 6.4, 3.3, 0.8, 5.7], ["Costs too much to reach a bank", 9.8, 5.0, 4.7, 2.4, 7.1]], "or": [["No education", 34.56, 21.44, 55.71], ["Non-formal/Quranic", 24.33, 14.95, 39.57], ["Primary incomplete", 22.6, 13.9, 36.75], ["Primary complete", 12.25, 7.72, 19.44], ["Secondary incomplete", 11.27, 6.87, 18.47], ["Secondary complete", 7.61, 4.75, 12.19], ["Post-university", 0.77, 0.24, 2.51], ["North West", 9.0, 6.64, 12.19], ["North East", 6.81, 5.01, 9.26], ["South East", 6.38, 4.73, 8.62], ["North Central", 5.52, 3.57, 8.55], ["South South", 2.44, 1.73, 3.44], ["Income none or not given", 5.28, 3.43, 8.13], ["Below N15,000", 4.52, 2.98, 6.85], ["N15,001-35,000", 3.36, 2.21, 5.09], ["N35,001-55,000", 2.03, 1.34, 3.07], ["N55,001-75,000", 1.74, 1.05, 2.89], ["N75,001-95,000", 1.51, 0.81, 2.82], ["N115,001-135,000", 1.03, 0.42, 2.52], ["N135,001-155,000", 1.42, 0.6, 3.32], ["Rural", 1.42, 1.17, 1.71], ["Women", 1.19, 1.04, 1.36]]};
+  const el = id => document.getElementById(id);
+  function bars(id, rows, max) {
+    el(id).innerHTML = rows.map(([l, p, lo, hi, n]) => `
+      <div class="barrier-row" data-tip="${l}: ${p.toFixed(1)}% (95% interval ${lo.toFixed(1)}% to ${hi.toFixed(1)}%), ${n.toLocaleString('en')} respondents">
+        <span class="barrier-label">${l}</span>
+        <div class="barrier-track"><div class="barrier-fill" data-width="${p / max * 100}"></div>
+          <div class="whisker" style="left:${lo / max * 100}%;width:${(hi - lo) / max * 100}%"></div></div>
+        <span class="barrier-pct">${p.toFixed(1)}%</span></div>`).join('');
+  }
+  bars('region-bars', DATA.zone, 70); bars('edu-bars', DATA.edu, 70); bars('income-bars', DATA.income, 70); bars('barrier-bars', DATA.barriers, 32);
+  el('ru-bars').innerHTML = DATA.ru.map(([l, r, u, g, lo, hi]) => `
+    <div class="barrier-row" data-tip="${l}: rural minus urban ${g.toFixed(1)} points (95% interval ${lo.toFixed(1)} to ${hi.toFixed(1)})">
+      <span class="barrier-label">${l}</span><div class="pair">${[[r, ''], [u, 'second']].map(([v, c]) => `
+        <div class="line"><div class="barrier-track"><div class="barrier-fill ${c}" data-width="${v / 32 * 100}"></div></div><span class="barrier-pct">${v.toFixed(1)}%</span></div>`).join('')}</div></div>`).join('');
+  const lo0 = Math.log(0.2), hi0 = Math.log(65), x = v => (Math.log(v) - lo0) / (hi0 - lo0) * 100;
+  el('or-list').innerHTML = DATA.or.map(([l, o, a, b]) => `
+    <div class="or-row" data-tip="${l}: odds ratio ${o.toFixed(2)} (95% interval ${a.toFixed(2)} to ${b.toFixed(2)})">
+      <span class="or-label">${l}</span><div class="or-bar-wrap"><div class="or-ref-line" style="left:${x(1)}%"></div>
+        <div class="or-ci" style="left:${x(a)}%;width:${x(b) - x(a)}%"></div><div class="or-dot ${a <= 1 && b >= 1 ? 'ns' : ''}" style="left:${x(o)}%"></div></div>
+      <span class="or-val">${o.toFixed(1)}</span></div>`).join('') +
+    `<div class="or-row" style="border:0"><span class="or-label">Odds ratio</span><div class="or-axis">${[0.25, 0.5, 1, 2, 5, 10, 20, 50].map(v => `<span style="left:${x(v)}%">${v}</span>`).join('')}</div><span class="or-val"></span></div>`;
 
-    const eduData = [
-      { label: 'No Education',       pct: 72.5, color: 'red' },
-      { label: 'Non-Formal/Quranic', pct: 68.5, color: 'red' },
-      { label: 'Primary Incomplete', pct: 49.5, color: 'orange' },
-      { label: 'Primary Complete',   pct: 35.7, color: 'orange' },
-      { label: 'Sec. Incomplete',    pct: 35.4, color: 'orange' },
-      { label: 'Sec. Complete',      pct: 19.9, color: '' },
-      { label: 'University Level',   pct: 3.3,  color: '' },
-      { label: 'Post-University',    pct: 1.5,  color: '' },
-    ];
-
-    const incomeData = [
-      { label: 'No Income',        pct: 53.9, color: 'red' },
-      { label: 'Under NGN 10k',    pct: 35.4, color: 'orange' },
-      { label: 'NGN 10–25k',       pct: 20.4, color: 'orange' },
-      { label: 'NGN 25–50k',       pct: 14.9, color: '' },
-      { label: 'NGN 50–75k',       pct: 11.7, color: '' },
-      { label: 'NGN 75–100k',      pct: 10.0, color: '' },
-      { label: 'NGN 100–150k',     pct: 8.1,  color: '' },
-      { label: 'NGN 150–200k',     pct: 8.2,  color: '' },
-    ];
-
-    const barrierData = [
-      { label: 'Not enough money',     pct: 26.3, color: 'red' },
-      { label: 'Income not regular',   pct: 22.5, color: 'red' },
-      { label: 'Banks too far away',   pct: 20.3, color: 'red' },
-      { label: 'No job',               pct: 16.2, color: 'orange' },
-      { label: 'Too expensive to reach',pct:11.7, color: 'orange' },
-      { label: 'Prefer cash',          pct: 9.6,  color: 'orange' },
-      { label: 'No reason',            pct: 9.2,  color: '' },
-      { label: 'Cannot read or write', pct: 8.1,  color: '' },
-      { label: 'Do not understand banks',pct:6.5, color: '' },
-      { label: 'Lack of trust',        pct: 5.8,  color: '' },
-      { label: 'No identity document', pct: 5.7,  color: '' },
-      { label: 'Expensive to have account',pct:5.6,color:'' },
-      { label: 'Too much documentation',pct:5.1,  color: '' },
-    ];
-
-    const effectData = [
-      { label: 'Education',     v: 0.4159, tag: 'Large',      color: '#C0392B', maxPct: 83 },
-      { label: 'Region',        v: 0.2871, tag: 'Medium',     color: '#E67E22', maxPct: 57 },
-      { label: 'Sector',        v: 0.2838, tag: 'Medium',     color: '#E67E22', maxPct: 57 },
-      { label: 'Income',        v: 0.2548, tag: 'Medium',     color: '#E67E22', maxPct: 51 },
-      { label: 'Gender (urban)',v: 0.1143, tag: 'Small',      color: '#C9A84C', maxPct: 23 },
-      { label: 'Gender (rural)',v: 0.0895, tag: 'Negligible', color: '#555',    maxPct: 18 },
-      { label: 'Gender (natl)', v: 0.0737, tag: 'Negligible', color: '#555',    maxPct: 15 },
-    ];
-
-    const orData = [
-      { label: 'No Education',        or: 34.15, ns: false },
-      { label: 'Non-Formal/Quranic',  or: 23.51, ns: false },
-      { label: 'Primary Incomplete',  or: 16.45, ns: false },
-      { label: 'Primary Complete',    or: 10.80, ns: false },
-      { label: 'Sec. Incomplete',     or: 10.35, ns: false },
-      { label: 'Sec. Complete',       or: 5.82,  ns: false },
-      { label: 'North Central',       or: 5.05,  ns: false },
-      { label: 'No Income',           or: 4.66,  ns: false },
-      { label: 'Income Uncertain',    or: 4.85,  ns: false },
-      { label: 'Under NGN 10k',       or: 3.46,  ns: false },
-      { label: 'South West',          or: 3.40,  ns: false },
-      { label: 'North East',          or: 3.00,  ns: false },
-      { label: 'NGN 10–25k',          or: 2.04,  ns: false },
-      { label: 'South South',         or: 2.30,  ns: false },
-      { label: 'Rural',               or: 1.44,  ns: false },
-      { label: 'North West',          or: 1.68,  ns: false },
-      { label: 'NGN 25–50k',          or: 1.51,  ns: false },
-      { label: 'Post-University',     or: 0.55,  ns: true  },
-      { label: 'Female',              or: 0.94,  ns: true  },
-      { label: 'NGN 50–75k',          or: 1.17,  ns: true  },
-    ];
-
-    // ── BUILD BARS ──
-    function buildBarList(containerId, data, maxVal) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      data.forEach(item => {
-        const pct = maxVal ? (item.pct / maxVal * 100) : item.pct;
-        const row = document.createElement('div');
-        row.className = 'barrier-row';
-        row.innerHTML = `
-          <span class="barrier-label">${item.label}</span>
-          <div class="barrier-track">
-            <div class="barrier-fill ${item.color}" data-width="${pct}" style="width:0%"></div>
-          </div>
-          <span class="barrier-pct">${item.pct}%</span>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    function buildEffectBars(containerId, data) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      const max = 0.5;
-      data.forEach(item => {
-        const pct = (item.v / max) * 100;
-        const row = document.createElement('div');
-        row.className = 'effect-row';
-        row.innerHTML = `
-          <span class="effect-label">${item.label}</span>
-          <div class="effect-track">
-            <div class="effect-fill" data-width="${pct}" style="width:0%;background:${item.color}">
-              <span class="ef-val">${item.v}</span>
-            </div>
-          </div>
-          <span class="effect-tag">${item.tag}</span>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    function buildORList(containerId, data) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      const maxOR = 40;
-      const refPct = 8;
-      data.forEach(item => {
-        const posPct = refPct + (Math.log(item.or) / Math.log(maxOR)) * (92 - refPct);
-        const row = document.createElement('div');
-        row.className = 'or-row';
-        row.innerHTML = `
-          <span class="or-label">${item.label}</span>
-          <div class="or-bar-wrap">
-            <div class="or-ref-line"></div>
-            <div class="or-dot ${item.ns ? 'ns' : ''}" data-pos="${posPct}" style="left:${refPct}%"></div>
-          </div>
-          <span class="or-val" style="color:${item.ns ? 'var(--muted)' : 'var(--text)'}">${item.or}${item.ns ? ' ns' : '*'}</span>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    // ── INIT ──
-    buildBarList('region-bars',  regionData,  100);
-    buildBarList('edu-bars',     eduData,     100);
-    buildBarList('income-bars',  incomeData,  100);
-    buildBarList('barrier-bars', barrierData, 100);
-    buildEffectBars('effect-bars', effectData);
-    buildORList('or-list', orData);
-
-    // ── COUNTER ANIMATION ──
-    function animateCount(el) {
-      const target = parseFloat(el.dataset.count);
-      const suffix = el.dataset.suffix || '';
-      const isFloat = target % 1 !== 0;
-      const duration = 1600;
-      const start = performance.now();
-      function tick(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        const val = target * ease;
-        el.textContent = (isFloat ? val.toFixed(1) : Math.round(val).toLocaleString()) + suffix;
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    // ── SCROLL OBSERVER ──
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-
-          // Animate bars
-          entry.target.querySelectorAll('.barrier-fill[data-width]').forEach(bar => {
-            setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 100);
-          });
-          entry.target.querySelectorAll('.effect-fill[data-width]').forEach(bar => {
-            setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 100);
-          });
-          entry.target.querySelectorAll('.or-dot[data-pos]').forEach(dot => {
-            setTimeout(() => { dot.style.left = dot.dataset.pos + '%'; }, 200);
-          });
-
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Counter for hero stats — trigger on load
-    setTimeout(() => {
-      document.querySelectorAll('.hero-stat-number[data-count]').forEach(animateCount);
-    }, 900);
+  const tip = el('tip');
+  document.querySelectorAll('[data-tip]').forEach(r => {
+    r.addEventListener('pointermove', e => {
+      tip.textContent = r.dataset.tip; tip.style.display = 'block';
+      tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = e.clientY + 16 + 'px';
+    });
+    r.addEventListener('pointerleave', () => tip.style.display = 'none');
+  });
+  const show = t => { t.classList.add('visible'); t.querySelectorAll('.barrier-fill').forEach(b => b.style.width = b.dataset.width + '%'); };
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); obs.unobserve(e.target); } }), { threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
   </script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+{
+ "adults": 26930,
+ "adults_millions": 111.3506,
+ "clusters": 1846,
+ "status": {
+  "Banked": {
+   "pct": 53.8371,
+   "low": 51.8218,
+   "high": 55.8398,
+   "unweighted": 51.2,
+   "efina": 52
+  },
+  "Other formal": {
+   "pct": 11.9006,
+   "low": 11.0066,
+   "high": 12.8567,
+   "unweighted": 11.3,
+   "efina": 12
+  },
+  "Informal only": {
+   "pct": 8.6783,
+   "low": 7.9897,
+   "high": 9.4203,
+   "unweighted": 9.8,
+   "efina": 10
+  },
+  "Excluded": {
+   "pct": 25.584,
+   "low": 23.9765,
+   "high": 27.2606,
+   "unweighted": 27.7,
+   "efina": 26
+  }
+ },
+ "excluded_millions": 28.4879,
+ "not_formal": {
+  "pct": 34.2623,
+  "low": 32.4483,
+  "high": 36.1236
+ },
+ "not_formal_millions": 38.1513,
+ "max_weight_ratio": 100.0828
+}

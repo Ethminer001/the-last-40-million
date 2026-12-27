@@ -3,3 +3,4 @@ efina_clean.pkl
 efina_barriers.pkl 
 anaconda_projects/ 
 .ipynb_checkpoints/ 
+__pycache__/

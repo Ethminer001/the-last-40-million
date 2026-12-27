@@ -1,0 +1,172 @@
+{
+ "n": 6769,
+ "ranking": {
+  "Not enough money": {
+   "n": 6769,
+   "pct": 25.3812,
+   "low": 23.4261,
+   "high": 27.4411
+  },
+  "Income not regular": {
+   "n": 6769,
+   "pct": 23.1579,
+   "low": 21.3723,
+   "high": 25.0451
+  },
+  "No job": {
+   "n": 6769,
+   "pct": 20.972,
+   "low": 18.6429,
+   "high": 23.508
+  },
+  "Banks too far away": {
+   "n": 6769,
+   "pct": 13.4343,
+   "low": 11.6118,
+   "high": 15.4927
+  },
+  "No reason": {
+   "n": 6769,
+   "pct": 10.6074,
+   "low": 9.278,
+   "high": 12.1019
+  },
+  "Prefer cash": {
+   "n": 6769,
+   "pct": 10.3131,
+   "low": 9.0402,
+   "high": 11.7422
+  },
+  "Cannot read or write": {
+   "n": 6769,
+   "pct": 8.4369,
+   "low": 7.2566,
+   "high": 9.7888
+  },
+  "Costs too much to reach a bank": {
+   "n": 6769,
+   "pct": 7.9577,
+   "low": 6.7524,
+   "high": 9.3565
+  },
+  "Do not understand banks": {
+   "n": 6769,
+   "pct": 6.2255,
+   "low": 5.0366,
+   "high": 7.6724
+  },
+  "Lack of trust": {
+   "n": 6769,
+   "pct": 5.1575,
+   "low": 4.245,
+   "high": 6.2534
+  },
+  "Expensive to have an account": {
+   "n": 6769,
+   "pct": 4.0997,
+   "low": 3.3344,
+   "high": 5.0315
+  },
+  "No identity document": {
+   "n": 6769,
+   "pct": 3.6306,
+   "low": 2.9849,
+   "high": 4.4097
+  },
+  "Too much documentation": {
+   "n": 6769,
+   "pct": 3.0194,
+   "low": 2.4664,
+   "high": 3.6918
+  },
+  "Not aware of banks": {
+   "n": 6769,
+   "pct": 1.9769,
+   "low": 1.4215,
+   "high": 2.7432
+  },
+  "Charges and fees too high": {
+   "n": 6769,
+   "pct": 1.5882,
+   "low": 1.126,
+   "high": 2.2359
+  },
+  "Must keep a minimum balance": {
+   "n": 6769,
+   "pct": 1.0783,
+   "low": 0.7577,
+   "high": 1.5324
+  },
+  "Services not available here": {
+   "n": 6769,
+   "pct": 0.4342,
+   "low": 0.2787,
+   "high": 0.6759
+  }
+ },
+ "rural_urban": {
+  "Not enough money": {
+   "rural": 26.504,
+   "urban": 23.5819,
+   "gap": 2.922,
+   "gap low": -0.9849,
+   "gap high": 6.8289
+  },
+  "Income not regular": {
+   "rural": 23.6358,
+   "urban": 22.3919,
+   "gap": 1.2439,
+   "gap low": -2.4898,
+   "gap high": 4.9775
+  },
+  "No job": {
+   "rural": 17.6881,
+   "urban": 26.2348,
+   "gap": -8.5468,
+   "gap low": -14.0106,
+   "gap high": -3.083
+  },
+  "Banks too far away": {
+   "rural": 16.955,
+   "urban": 7.7919,
+   "gap": 9.1632,
+   "gap low": 5.7782,
+   "gap high": 12.5481
+  },
+  "No reason": {
+   "rural": 9.8396,
+   "urban": 11.8378,
+   "gap": -1.9982,
+   "gap low": -4.9171,
+   "gap high": 0.9208
+  },
+  "Prefer cash": {
+   "rural": 10.5549,
+   "urban": 9.9256,
+   "gap": 0.6293,
+   "gap low": -2.0194,
+   "gap high": 3.278
+  },
+  "Cannot read or write": {
+   "rural": 9.693,
+   "urban": 6.4237,
+   "gap": 3.2693,
+   "gap low": 0.8369,
+   "gap high": 5.7017
+  },
+  "Costs too much to reach a bank": {
+   "rural": 9.7784,
+   "urban": 5.0398,
+   "gap": 4.7386,
+   "gap low": 2.3869,
+   "gap high": 7.0903
+  }
+ },
+ "money_any": {
+  "pct": 55.8462,
+  "low": 53.3157,
+  "high": 58.3468
+ },
+ "ready_n": 87,
+ "ready_millions": 0.3403
+}

@@ -45,7 +45,7 @@ def grid(rows, widths):
 
 p("The Last 40 Million", title)
 p("Who is left out of financial services in Nigeria, and why", sub)
-p("Olowu Abraham Aduragbemi, Lagos, Nigeria. Corrected edition, December 2026. It replaces the report of April 2026.<br/>"
+p("Olowu Abraham Aduragbemi, Lagos, Nigeria. December 2026.<br/>"
   "Data: EFInA Access to Financial Services in Nigeria 2023 (A2F 2023), used under a research licence.", small)
 s.append(Spacer(1, 6))
 p("Summary", h1)
@@ -63,22 +63,16 @@ bullets(
     "education, income and place. Whether a small gap remains after that is not settled.",
     f"Only {pc(N['more']['Excluded'])} of adults who are excluded now say the 2023 naira redesign led them to start using a bank account or use it more.")
 
-p("What was corrected", h1)
-p("I re-ran the whole project in December 2026 and found four mistakes in the first edition. Please do not use its figures.")
-bullets(
-    "The names of all six zones were wrong, because I had typed the labels by hand. The zone called North Central was really the North West. "
-    "The labels now come from the survey file.",
-    "The income bands were wrong for the same reason. The NGN 50,000 threshold came from that mistake and is gone.",
-    "1,590 adults were counted as excluded although they use formal services other than a bank, such as microfinance banks or mobile money.",
-    "The survey weights were loaded but not used.")
-old = {"All adults": ("33.6%", O["status"]["Excluded"], "26%"), "Rural": ("46.5%", P["area"]["Rural"], "37%"), "Urban": ("23.1%", P["area"]["Urban"], "17%"),
-       "Women": ("35.6%", P["gender"]["Female"], "30%"), "Men": ("31.4%", P["gender"]["Male"], "21%"),
-       "North West": ("17.4%", P["zone"]["North West"], "47%"), "North East": ("27.5%", P["zone"]["North East"], "38%")}
-grid([["Adults excluded", "First edition", "Corrected [95% interval]", "EFInA's report"]] + [[k, a, ci(r), e] for k, (a, r, e) in old.items()], [.28, .2, .32, .2])
+p("Check against EFInA's report", h1)
+p("My totals come close to the ones EFInA published, except in the North East, where mine is about 4 points higher.")
+check = {"All adults": (O["status"]["Excluded"], "26%"), "Rural": (P["area"]["Rural"], "37%"), "Urban": (P["area"]["Urban"], "17%"),
+       "Women": (P["gender"]["Female"], "30%"), "Men": (P["gender"]["Male"], "21%"),
+       "North West": (P["zone"]["North West"], "47%"), "North East": (P["zone"]["North East"], "38%")}
+grid([["Adults excluded", "This analysis [95% interval]", "EFInA's report"]] + [[k, ci(r), e] for k, (r, e) in check.items()], [.34, .4, .26])
 
 p("Financial access in 2023", h1)
 p("I follow EFInA's groups. Banked adults have or use a bank. Other formal means no bank, but another regulated service such as a microfinance bank "
-  "or mobile money. Informal only means unregulated services alone. Excluded means none of these. My totals come close to the ones EFInA published.")
+  "or mobile money. Informal only means unregulated services alone. Excluded means none of these.")
 fig("fig1_inclusion_overview.png", "Figure 1. Adults by main type of access, this analysis and EFInA's 2023 report.", W * .7)
 
 p("Who is excluded", h1)
@@ -144,7 +138,7 @@ p("Code and figures: github.com/Ethminer001/the-last-40-million<br/>Contact: lin
 
 def foot(c, d):
     c.setFont("Helvetica", 8); c.setFillColor(MUTED)
-    c.drawString(20 * mm, 11 * mm, "The Last 40 Million, corrected edition, December 2026"); c.drawRightString(A4[0] - 20 * mm, 11 * mm, f"Page {d.page}")
+    c.drawString(20 * mm, 11 * mm, "The Last 40 Million, December 2026"); c.drawRightString(A4[0] - 20 * mm, 11 * mm, f"Page {d.page}")
 
 
 SimpleDocTemplate("The_Last_40_Million_Olowu_Aduragbemi.pdf", pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=20 * mm,

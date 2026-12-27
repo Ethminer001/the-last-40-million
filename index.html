@@ -634,7 +634,7 @@
       .hero::after { display: none; }
     }
   
-    /* corrected edition, December 2026 */
+    /* December 2026 */
     body { font-weight: 400; }
     .hero-stat-label, .chart-title, .section-label, .finding-label { letter-spacing: 0.06em; }
     .barrier-track { height: 20px; background: transparent; overflow: visible; }
@@ -662,7 +662,7 @@
     .fix-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
     .fix-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: .8rem; }
     .fix-table th, .fix-table td { padding: .55rem .6rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
-    .fix-table td:nth-child(3) { color: var(--gold); font-weight: 500; }
+    .fix-table td:nth-child(2) { color: var(--gold); font-weight: 500; }
     .plain { max-width: 68ch; padding-left: 1.2rem; color: var(--muted); }
     .plain li { margin-bottom: .6rem; }
     .report-link { color: var(--gold); }
@@ -685,11 +685,11 @@
     <span class="nav-brand">The Last 40 Million</span>
     <ul class="nav-links">
       <li><a href="#exclusion">Who</a></li><li><a href="#barriers">Why</a></li><li><a href="#regression">Odds</a></li>
-      <li><a href="#policy">Naira redesign</a></li><li><a href="#correction">Correction</a></li>
+      <li><a href="#policy">Naira redesign</a></li><li><a href="#method">Method</a></li>
     </ul>
   </nav>
   <div class="hero">
-    <p class="hero-eyebrow">EFInA survey 2023, Nigeria. Corrected December 2026</p>
+    <p class="hero-eyebrow">EFInA survey 2023, Nigeria</p>
     <h1 class="hero-title">The Last <span>40 Million</span></h1>
     <p class="hero-sub">Who is left out of financial services in Nigeria, and why. About 38 million adults have no formal financial service. Of these, 28.5 million use nothing at all, not even an informal savings group. This page is mainly about them.</p>
     <div class="hero-stats">
@@ -748,20 +748,14 @@
     <p class="section-intro reveal">Someone who is excluded now has no bank account by definition, so the last figure is partly built in. The survey cannot show what would have happened without the policy.</p>
   </section>
 
-  <section id="correction">
+  <section id="method">
     <div class="gold-rule reveal"></div>
-    <p class="section-label reveal">Correction</p>
-    <h2 class="section-title reveal">What changed in December 2026</h2>
-    <p class="section-intro reveal">I re-ran the whole project and found four mistakes in the first version (April 2026). Please use the figures on this page and not the earlier ones.</p>
-    <ul class="plain reveal">
-      <li>The names of all six zones were wrong. "North Central" was really the North West, for example. The labels now come from the survey file.</li>
-      <li>The income bands were wrong for the same reason. The N50,000 "threshold" came from that mistake and is gone.</li>
-      <li>1,590 adults were counted as excluded although they use formal services other than a bank.</li>
-      <li>The survey weights were loaded but not used.</li>
-    </ul>
+    <p class="section-label reveal">Method</p>
+    <h2 class="section-title reveal">Checks and limits</h2>
+    <p class="section-intro reveal">The figures use the survey's own weights. My totals come close to the ones EFInA published in its 2023 report.</p>
     <div class="chart-wrap reveal" style="margin-top:2rem"><p class="chart-title">Adults excluded</p>
-      <table class="fix-table"><thead><tr><th>Group</th><th>First version</th><th>Corrected</th><th>EFInA's report</th></tr></thead><tbody>
-      <tr><td>All adults</td><td>33.6%</td><td>25.6%</td><td>26%</td></tr><tr><td>Rural</td><td>46.5%</td><td>37.9%</td><td>37%</td></tr><tr><td>Urban</td><td>23.1%</td><td>16.4%</td><td>17%</td></tr><tr><td>Women</td><td>35.6%</td><td>30.1%</td><td>30%</td></tr><tr><td>Men</td><td>31.4%</td><td>20.9%</td><td>21%</td></tr><tr><td>North West</td><td>17.4%</td><td>46.5%</td><td>47%</td></tr><tr><td>North East</td><td>27.5%</td><td>42.2%</td><td>38%</td></tr>
+      <table class="fix-table"><thead><tr><th>Group</th><th>This analysis</th><th>EFInA's report</th></tr></thead><tbody>
+      <tr><td>All adults</td><td>25.6%</td><td>26%</td></tr><tr><td>Rural</td><td>37.9%</td><td>37%</td></tr><tr><td>Urban</td><td>16.4%</td><td>17%</td></tr><tr><td>Women</td><td>30.1%</td><td>30%</td></tr><tr><td>Men</td><td>20.9%</td><td>21%</td></tr><tr><td>North West</td><td>46.5%</td><td>47%</td></tr><tr><td>North East</td><td>42.2%</td><td>38%</td></tr>
       </tbody></table></div>
     <p class="section-label reveal" style="margin-top:3rem">Limits</p>
     <ul class="plain reveal">

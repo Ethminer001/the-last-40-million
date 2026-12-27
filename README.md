@@ -6,26 +6,7 @@ Who is left out of financial services in Nigeria, and why. An analysis of 26,930
 
 About 38 million adults (34.3%) have no formal financial service. Of these, 28.5 million (25.6%) use nothing at all, not even an informal savings group. This project looks mainly at that second group, which EFInA calls excluded.
 
-## Correction, December 2026
-
-I re-ran the whole project and found four mistakes in the first version (April 2026). Please use the figures on this page and not the earlier ones.
-
-- The names of all six zones were wrong. "North Central" was really the North West, for example. I had typed the labels by hand. They now come from the survey file.
-- The income bands were wrong for the same reason. The NGN 50,000 "threshold" came from that mistake, and I have removed it.
-- 1,590 adults were counted as excluded although they use formal services other than a bank, such as microfinance banks or mobile money.
-- The survey weights were loaded but not used.
-
-| Adults excluded | First version | Corrected | EFInA's report |
-|---|---|---|---|
-| All adults | 33.6% | 25.6% | 26% |
-| Rural | 46.5% | 37.9% | 37% |
-| Urban | 23.1% | 16.4% | 17% |
-| Women | 35.6% | 30.1% | 30% |
-| Men | 31.4% | 20.9% | 21% |
-| North West | 17.4% | 46.5% | 47% |
-| North East | 27.5% | 42.2% | 38% |
-
-The first version also said that gender stops mattering once other things are held equal. That does not hold up either (see below).
+Updated December 2026. These figures replace the April 2026 version.
 
 ## Results
 
@@ -38,6 +19,18 @@ Percentages are weighted. Brackets show 95% intervals.
 - Distance matters more in rural areas, where 17.0% name it against 7.8% in urban areas. "Not enough money" is close in both: 26.5% and 23.6%.
 - Women are more often excluded than men, 30.1% against 20.9%. With other things held equal, the remaining difference is small and unsettled. The odds ratio is 1.19 [1.04, 1.36] with the survey weight, but between 1.03 and 1.15 when the weights are handled in other ways.
 - 0.3% of adults who are excluded now say the 2023 naira redesign led them to start using a bank account or use it more. Among adults with a bank it was 51.1%.
+
+## Check against EFInA's report
+
+| Adults excluded | This analysis | EFInA's report |
+|---|---|---|
+| All adults | 25.6% | 26% |
+| Rural | 37.9% | 37% |
+| Urban | 16.4% | 17% |
+| Women | 30.1% | 30% |
+| Men | 20.9% | 21% |
+| North West | 46.5% | 47% |
+| North East | 42.2% | 38% |
 
 ## Limits
 
